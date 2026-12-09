@@ -1,0 +1,31 @@
+{
+  "choices": {
+    "1": "interested",
+    "2": "not_interested",
+    "3": "interested",
+    "4": "not_interested",
+    "6": "not_interested",
+    "7": "interested",
+    "10": "interested",
+    "12": "not_interested",
+    "13": "interested",
+    "14": "interested",
+    "16": "interested",
+    "19": "not_interested",
+    "31": "not_interested",
+    "32": "not_interested",
+    "45": "not_interested",
+    "48": "not_interested",
+    "51": "not_interested",
+    "53": "not_interested",
+    "57": "not_interested",
+    "58": "not_interested",
+    "62": "not_interested",
+    "63": "not_interested",
+    "66": "not_interested",
+    "67": "not_interested",
+    "68": "not_interested",
+    "69": "not_interested",
+    "70": "interested"
+  }
+}
