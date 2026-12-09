@@ -429,7 +429,7 @@ function initChoices(){ (function(){
     var cn = document.getElementById('countNote');
     if (cn) cn.textContent = '';
   }
-  fetch('listings-data.json').then(function(r){
+  fetch('https://raw.githubusercontent.com/claypnw/class-c-motorhome-search/data/listings-data.json?t=' + Date.now(), { cache: 'no-store' }).then(function(r){
     if (!r.ok) throw new Error('read failed');
     return r.json();
   }).then(function(data){
