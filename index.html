@@ -34,6 +34,11 @@ h1{font-family:Georgia, "Times New Roman", Times, serif;font-weight:900;font-siz
 .stat b{display:block;font-family:Georgia, "Times New Roman", Times, serif;font-size:1.9rem;line-height:1;color:var(--price)}
 .stat span{font-size:.82rem;font-weight:600;color:var(--ink-soft)}
 .stat.sold-stat{border-top-color:var(--sold)} .stat.sold-stat b{color:var(--sold)}
+a.stat{display:block;text-decoration:none;color:inherit}
+a.stat:hover{border-color:var(--bronze)}
+.back-top{margin:16px 0 0;text-align:right}
+.back-top a{color:var(--bronze);font-weight:700;text-decoration:none}
+.back-top a:hover{text-decoration:underline}
 .closest{max-width:860px;margin:18px auto 0;background:var(--card);border:1px solid var(--line);padding:14px 18px;text-align:left}
 .closest h2{font-family:Georgia, "Times New Roman", Times, serif;font-size:1.08rem;margin:0 0 6px}
 .closest p{margin:0;color:var(--ink-soft)} .closest strong{color:var(--ink)}
@@ -111,19 +116,19 @@ footer p{margin:0 0 10px;color:var(--ink-soft)} footer p:last-child{margin-botto
 <body>
 <a class="menu-back" href="https://claypnw.github.io/menu/hearth-menu.html">&larr; Back</a>
 
-<header class="report">
+<header class="report" id="top">
   <div class="rule" aria-hidden="true"></div>
   <h1>Class C Motorhomes for Sale — Report for <span id="report-date"></span></h1>
   <p class="perm-note">Each motorhome keeps its number for good. Tap a choice on any card and the card moves at once — no passcode, and every choice can be undone on the card.</p>
   <p class="dateline">Payson, Arizona &middot; Nightly update</p>
   <p class="summary">This report searched for <strong>Class C motorhomes under 30 feet and under $25,000</strong> — Payson first, then within 100 miles, then up to 300 miles for a very good deal. Private sellers were looked for first; dealers are included where they had the best price and fit. It is built for travel with Gandy and Maevy, with room the van build did not have. Every motorhome is numbered, and inside each section the newest listing stands on top — tell Muggy a number and that motorhome will move to My Short List at the top of this page.</p>
   <div class="stats" aria-label="Counts by section">
-    <div class="stat" data-stat="shortlist"><b>0</b><span>My Short List</span></div>
-    <div class="stat" data-stat="payson"><b>0</b><span>For sale in Payson</span></div>
-    <div class="stat" data-stat="near"><b>27</b><span>Within 100 miles</span></div>
-    <div class="stat" data-stat="far"><b>19</b><span>Up to 300 miles away</span></div>
-    <div class="stat" data-stat="notforme"><b>0</b><span>Not for me</span></div>
-    <div class="stat sold-stat" data-stat="gone"><b>25</b><span>No longer listed</span></div>
+    <a class="stat" data-stat="shortlist" href="#h-shortlist"><b>0</b><span>My Short List</span></a>
+    <a class="stat" data-stat="payson" href="#h-payson"><b>0</b><span>For sale in Payson</span></a>
+    <a class="stat" data-stat="near" href="#h-near"><b>27</b><span>Within 100 miles</span></a>
+    <a class="stat" data-stat="far" href="#h-far"><b>19</b><span>Up to 300 miles away</span></a>
+    <a class="stat" data-stat="notforme" href="#h-notforme"><b>0</b><span>Not for me</span></a>
+    <a class="stat sold-stat" data-stat="gone" href="#h-gone"><b>25</b><span>No longer listed</span></a>
   </div>
   <div class="closest">
     <h2>Closest to home</h2>
@@ -162,12 +167,14 @@ footer p{margin:0 0 10px;color:var(--ink-soft)} footer p:last-child{margin-botto
     <p class="shortlist-box" id="shortlist-empty">Nothing here yet. Tap “I am interested in this one” on any card below, and that motorhome will move up here and keep its number.</p>
     <div class="grid" data-grid id="grid-shortlist"></div>
     <p class="no-results">No motorhomes in this section match the current sort and filter choices.</p>
+      <p class="back-top"><a href="#top">Back to the top</a></p>
   </section>
 
   <section aria-labelledby="h-payson">
     <div class="sec-head"><h2 id="h-payson">Still for sale in Payson</h2><span class="sec-count">0 found</span></div>
     <p class="empty-line" id="payson-empty">No Class C motorhome under $25,000 and under 30 feet was found for sale in Payson today. The one Payson listing found is in the No longer listed section — it sold.</p>
     <div class="grid" data-grid id="grid-payson"></div>
+      <p class="back-top"><a href="#top">Back to the top</a></p>
   </section>
 
   <section aria-labelledby="h-near">
@@ -176,6 +183,7 @@ footer p{margin:0 0 10px;color:var(--ink-soft)} footer p:last-child{margin-botto
     <div class="grid" data-grid id="grid-near">
 </div>
     <p class="no-results">No motorhomes in this section match the current sort and filter choices.</p>
+      <p class="back-top"><a href="#top">Back to the top</a></p>
   </section>
 
   <section aria-labelledby="h-far">
@@ -184,6 +192,7 @@ footer p{margin:0 0 10px;color:var(--ink-soft)} footer p:last-child{margin-botto
     <div class="grid" data-grid id="grid-far">
 </div>
     <p class="no-results">No motorhomes in this section match the current sort and filter choices.</p>
+      <p class="back-top"><a href="#top">Back to the top</a></p>
   </section>
 
   <section aria-labelledby="h-notforme">
@@ -192,6 +201,7 @@ footer p{margin:0 0 10px;color:var(--ink-soft)} footer p:last-child{margin-botto
     <p class="empty-line" id="notforme-empty">Nothing here yet. Tap “I am not interested in this one” on a card and that motorhome will move here.</p>
     <div class="grid" data-grid id="grid-notforme"></div>
     <p class="no-results">No motorhomes in this section match the current sort and filter choices.</p>
+      <p class="back-top"><a href="#top">Back to the top</a></p>
   </section>
 
   <section aria-labelledby="h-gone">
@@ -200,6 +210,7 @@ footer p{margin:0 0 10px;color:var(--ink-soft)} footer p:last-child{margin-botto
     <div class="grid" data-grid id="grid-gone">
 </div>
     <p class="no-results">No motorhomes in this section match the current sort and filter choices.</p>
+      <p class="back-top"><a href="#top">Back to the top</a></p>
   </section>
 
   <footer>
