@@ -299,7 +299,7 @@ function initChoices(){ (function(){
   function save(num, choice){
     if(choice==='none') delete store[num]; else store[num]=choice;
     try{ localStorage.setItem(KEY, JSON.stringify(store)); }catch(e){}
-    try{ fetch('/api/choice',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({num:parseInt(num,10),choice:choice})}).catch(function(){}); }catch(e){}
+    try{ fetch(KEEPER_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({key:KEEPER_KEY,road:'choice',num:parseInt(num,10),choice:choice})}).catch(function(){}); }catch(e){}
   }
   cards.forEach(function(card){
     card.querySelectorAll('.choice-btn').forEach(function(btn){
@@ -313,9 +313,11 @@ function initChoices(){ (function(){
     var saved=store[card.dataset.num];
     if(saved==='interested'||saved==='not_interested') move(card, saved); else paint(card,'none');
   });
+  var KEEPER_URL='https://script.google.com/macros/s/AKfycbz4pAlL5_Ql8R4wC9qHN0oVHxfz9jU_MLnIyTw2Zfsx4NN3KTlcorPCjn1H-nOz1LM8sQ/exec';
+  var KEEPER_KEY='ceed2d708ca884327c42061b';
   function syncFromStore(){
     try{
-      fetch('/api/choice').then(function(r){ return r.json(); }).then(function(data){
+      fetch(KEEPER_URL+'?road=choice&key='+KEEPER_KEY).then(function(r){ return r.json(); }).then(function(data){
         if(!data || !data.stored) return;
         var server={};
         (data.choices||[]).forEach(function(row){ server[row.num]=row.choice; });
