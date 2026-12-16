@@ -25,8 +25,8 @@
   --sold:#ff9a8a; --shadow:0 1px 3px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.3);}
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;font-size:17px;line-height:1.55}
-.wrap{max-width:1240px;margin:0 auto;padding:0 16px 56px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial, sans-serif;font-size:17px;line-height:1.55}
+.wrap{max-width:none;margin:0 auto;padding:0 16px 56px}
 header.report{background:var(--paper);border-bottom:3px double var(--bronze);padding:34px 16px 26px;text-align:center}
 header.report .rule{width:64px;height:3px;background:var(--bronze);margin:0 auto 16px;border-radius:2px}
 h1{font-family:Georgia, "Times New Roman", Times, serif;font-weight:900;font-size:clamp(1.65rem,4.5vw,2.6rem);line-height:1.15;margin:0 auto 10px;max-width:22ch}
@@ -119,8 +119,7 @@ footer p{margin:0 0 10px;color:var(--ink-soft)} footer p:last-child{margin-botto
 <style>
   /* THE HELP TAB (the standing drawing): the one Band-Aid mark of
      help — tan plaster, brown edge, dotted, turned -20 degrees,
-     with the word help written on the bandage itself. The whole
-     bandage is the button: a tap anywhere on it opens help. */
+     pale pad, over the words in the dark chip. */
   .mh-help-tab{
     position:fixed;right:0;top:36%;width:44px;z-index:45;
     text-align:center;text-decoration:none;
@@ -133,16 +132,25 @@ footer p{margin:0 0 10px;color:var(--ink-soft)} footer p:last-child{margin-botto
     background-size:8px 8px;background-position:center;
     transform:rotate(-20deg);box-shadow:0 1px 3px rgba(0,0,0,.55);
   }
-  .mh-help-onband{
-    display:block;position:absolute;left:50%;top:50%;
-    transform:translate(-50%,-52%);
-    font-size:10px;font-weight:bold;letter-spacing:.3px;line-height:1;
-    color:#4a2a0e;white-space:nowrap;
+  .mh-help-pad{
+    display:block;position:absolute;left:50%;top:50%;width:13px;height:10px;
+    margin:-5px 0 0 -7px;background:#f0d7ae;border-radius:2px;
+  }
+  .mh-help-words{
+    display:block;margin-top:7px;padding:3px 1px;font-size:12.5px;line-height:1.25;
+    color:#ffe9b0;background:#2e2013;border:1px solid #6b5320;border-radius:7px;
+  }
+  .mh-help-footlink{display:none}
+  @media (max-width:784px){
+    .mh-help-tab{display:none}
+    .mh-help-footlink{
+      display:block;text-align:center;font-size:16px;color:#ffe9b0;margin:12px 0 2px;
+    }
   }
 </style>
 </head>
 <body>
-  <a class="mh-help-tab" href="help-motorhome.html" aria-label="help"><span class="mh-help-band"><span class="mh-help-onband">help</span></span></a>
+  <a class="mh-help-tab" href="help-motorhome.html" aria-label="help"><span class="mh-help-band"><span class="mh-help-pad"></span></span><span class="mh-help-words">help</span></a>
 
 <a class="menu-back" href="https://claypnw.github.io/menu/hearth-menu.html">&larr; Back</a>
 
@@ -475,5 +483,6 @@ function initChoices(){ (function(){
   }).catch(showReadError);
 })();
 </script>
+  <a class="mh-help-footlink" href="help-motorhome.html">help</a>
 </body>
 </html>
