@@ -23,6 +23,12 @@
   --line:#453e31; --accent:#7fb98e; --accent-ink:#12241a; --bronze:#d9a45c;
   --price:#9fd3ab; --warn-bg:#3a2f14; --warn-line:#a97f22; --warn-ink:#f2d98c;
   --sold:#ff9a8a; --shadow:0 1px 3px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.3);}
+  /* The sold red is a light salmon in the dark scheme so red words
+     read on dark grounds; where the red is the ground itself (the
+     sold badge and a sold card's number), the ground stays the deep
+     red so the white words on it read (2026-12-17). */
+  .sold-badge{background:#a33327}
+  .card.is-sold .card-num{background:#a33327}
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial, sans-serif;font-size:17px;line-height:1.55}
