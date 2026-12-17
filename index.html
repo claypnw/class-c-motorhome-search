@@ -23,12 +23,6 @@
   --line:#453e31; --accent:#7fb98e; --accent-ink:#12241a; --bronze:#d9a45c;
   --price:#9fd3ab; --warn-bg:#3a2f14; --warn-line:#a97f22; --warn-ink:#f2d98c;
   --sold:#ff9a8a; --shadow:0 1px 3px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.3);}
-  /* The sold red is a light salmon in the dark scheme so red words
-     read on dark grounds; where the red is the ground itself (the
-     sold badge and a sold card's number), the ground stays the deep
-     red so the white words on it read (2026-12-17). */
-  .sold-badge{background:#a33327}
-  .card.is-sold .card-num{background:#a33327}
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial, sans-serif;font-size:17px;line-height:1.55}
@@ -113,6 +107,15 @@ footer p{margin:0 0 10px;color:var(--ink-soft)} footer p:last-child{margin-botto
 .no-results{display:none;background:var(--card);border:1px dashed var(--line);padding:18px;text-align:center;color:var(--ink-soft);margin-top:14px}
 @media (max-width:640px){.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}.controls{position:static}.count-note{margin-left:0}}
 @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+/* The sold red is a light salmon in the dark scheme so red words
+   read on dark grounds; where the red is the ground itself (the
+   sold badge and a sold card's number), the ground stays the deep
+   red so the white words on it read. This block stands at the end
+   of the sheet so it wins over the earlier rules (2026-12-17). */
+@media (prefers-color-scheme: dark){
+.sold-badge{background:#a33327}
+.card.is-sold .card-num{background:#a33327}
+}
 </style>
 <style>
 .menu-back { position: fixed; top: 10px; left: 10px; z-index: 60;
