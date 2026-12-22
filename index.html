@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html data-hearth-secondary="motorhome" lang="en">
 <head>
 <meta charset="utf-8">
 <link rel="icon" type="image/png" sizes="32x32" href="wagon-icon-32.png">
@@ -149,6 +149,7 @@ footer p{margin:0 0 10px;color:var(--ink-soft)} footer p:last-child{margin-botto
     color:#4a2a0e;white-space:nowrap;
   }
 </style>
+<link rel="stylesheet" href="shared/narration.css">
 </head>
 <body>
   <a class="mh-help-tab" href="help-motorhome.html" aria-label="help"><span class="mh-help-band"><span class="mh-help-onband">help</span></span></a>
@@ -484,5 +485,6 @@ function initChoices(){ (function(){
   }).catch(showReadError);
 })();
 </script>
+<script type="module" src="secondary-adapter.mjs"></script>
 </body>
 </html>
